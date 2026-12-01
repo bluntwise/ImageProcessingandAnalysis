@@ -9,16 +9,26 @@ cd "$(dirname "$0")"
 command -v nvidia-smi >/dev/null || { echo "Aucun GPU NVIDIA détecté (nvidia-smi introuvable)"; exit 1; }
 
 # 1. Environnement Python (une seule fois)
-if [ ! -d .venv ]; then
+if [ ! -f .venv/.installed ]; then
     echo "== Création de l'environnement Python"
-    python3 -m venv .venv
-    .venv/bin/pip install -q --upgrade pip
+    rm -rf .venv  # reste éventuel d'une installation interrompue
+    if ! python3 -m venv .venv 2>/dev/null; then
+        # Debian/Ubuntu sans le paquet python3-venv (et sans sudo pour l'installer) :
+        # environnement sans pip, puis pip installé par son script officiel.
+        echo "   python3-venv absent : installation de pip via get-pip.py"
+        rm -rf .venv
+        python3 -m venv --without-pip .venv
+        curl -sSfL https://bootstrap.pypa.io/get-pip.py -o .venv/get-pip.py
+        .venv/bin/python .venv/get-pip.py -q
+    fi
+    .venv/bin/python -m pip install -q --upgrade pip
     .venv/bin/pip install -q torch torchvision --index-url "${TORCH_INDEX:-https://download.pytorch.org/whl/cu128}"
     .venv/bin/pip install -q -r requirements.txt
     # Serveur sans écran : opencv-python (tiré par ultralytics) exige libGL, souvent absente.
     # La version headless fournit le même module cv2, sans interface graphique.
     .venv/bin/pip uninstall -q -y opencv-python
     .venv/bin/pip install -q opencv-python-headless
+    touch .venv/.installed  # marqueur : l'installation est allée au bout
 fi
 .venv/bin/python -c "import cv2, ultralytics" || { echo "Import d'OpenCV/Ultralytics impossible, voir l'erreur ci-dessus"; exit 1; }
 source .venv/bin/activate

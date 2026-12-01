@@ -12,7 +12,7 @@ command -v nvidia-smi >/dev/null || { echo "Aucun GPU NVIDIA détecté (nvidia-s
 if [ ! -f .venv/.installed ]; then
     echo "== Création de l'environnement Python"
     rm -rf .venv  # reste éventuel d'une installation interrompue
-    if ! python3 -m venv .venv 2>/dev/null; then
+    if ! python3 -m venv .venv >/dev/null 2>&1; then
         # Debian/Ubuntu sans le paquet python3-venv (et sans sudo pour l'installer) :
         # environnement sans pip, puis pip installé par son script officiel.
         echo "   python3-venv absent : installation de pip via get-pip.py"
@@ -22,8 +22,10 @@ if [ ! -f .venv/.installed ]; then
         .venv/bin/python .venv/get-pip.py -q
     fi
     .venv/bin/python -m pip install -q --upgrade pip
-    .venv/bin/pip install -q torch torchvision --index-url "${TORCH_INDEX:-https://download.pytorch.org/whl/cu128}"
-    .venv/bin/pip install -q -r requirements.txt
+    echo "== Installation de torch (CUDA, ~3-4 Go : quelques minutes)"
+    .venv/bin/pip install --progress-bar on torch torchvision --index-url "${TORCH_INDEX:-https://download.pytorch.org/whl/cu128}"
+    echo "== Installation des autres dépendances"
+    .venv/bin/pip install --progress-bar on -r requirements.txt
     # Serveur sans écran : opencv-python (tiré par ultralytics) exige libGL, souvent absente.
     # La version headless fournit le même module cv2, sans interface graphique.
     .venv/bin/pip uninstall -q -y opencv-python

@@ -24,7 +24,7 @@ for contour, label, mean in detector.detect(colors_mask, imgHSV):
 
 cv2.imwrite('./imgs/mask.png', mask)
 cv2.imwrite('./imgs/result.png', result)
-cv2.imwrite('./imgs/shapes_002.jpg', contours_img)
+cv2.imwrite('./imgs/contours.png', contours_img)
 
 cv2.imshow('Original', img)
 cv2.imshow('Masque', mask)

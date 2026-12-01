@@ -2,6 +2,7 @@
 # Une seule commande sur la machine GPU : installation + pipeline complet.
 #   bash trash_bags/start.sh
 #   NUM_IMAGES=20000 MODEL=yolo26m.pt bash trash_bags/start.sh
+#   GPUS=1 CACHE=disk bash trash_bags/start.sh     # machine partagée : un GPU, peu de RAM
 # Le journal complet est écrit dans trash_bags/data/run.log. Relancer reprend où ça s'était arrêté.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -54,4 +55,5 @@ EOF
 
 # 3. Pipeline complet, journalisé
 mkdir -p data
-bash run_all.sh 2>&1 | tee -a data/run.log
+# nice : priorité CPU basse, les autres utilisateurs de la machine passent avant
+nice -n 10 bash run_all.sh 2>&1 | tee -a data/run.log

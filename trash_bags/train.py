@@ -27,7 +27,9 @@ def main():
     parser.add_argument("--imgsz", type=int, default=640)
     parser.add_argument("--batch", type=int, default=64, help="taille de batch totale, répartie sur les GPU")
     parser.add_argument("--device", default="0", help="'0', '0,1', 'cpu' ou 'mps'")
-    parser.add_argument("--workers", type=int, default=16)
+    parser.add_argument("--workers", type=int, default=8, help="processus de chargement par GPU")
+    parser.add_argument("--cache", default="ram", choices=["ram", "disk", "none"],
+                        help="ram : rapide mais ~15 Go de RAM ; disk : peu de RAM")
     parser.add_argument("--patience", type=int, default=30, help="arrêt si pas de progrès pendant N époques")
     parser.add_argument("--name", default="trash_bags")
     parser.add_argument("--out", default=str(WEIGHTS), help="où copier le meilleur modèle")
@@ -37,7 +39,7 @@ def main():
     model.train(data=args.data, epochs=args.epochs, imgsz=args.imgsz, batch=args.batch,
                 device=args.device, workers=args.workers, patience=args.patience,
                 project=str(RUNS_DIR), name=args.name, exist_ok=True,
-                cache="ram", cos_lr=True, close_mosaic=15)
+                cache=False if args.cache == "none" else args.cache, cos_lr=True, close_mosaic=15)
 
     best = RUNS_DIR / args.name / "weights" / "best.pt"
     out = Path(args.out)

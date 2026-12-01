@@ -23,8 +23,10 @@ Convertit `imgs/gta6.png` en HSV et garde les pixels rouges. Dans OpenCV, la tei
 
 | Masque | H | S | V |
 |--------|---|---|---|
-| `mask1` | 161–179 | 90–255 | 100–255 |
-| `mask2` | 0–10 | 90–255 | 100–255 |
+| `mask1` (`Red_2`) | 167–180 | 90–255 | 100–255 |
+| `mask2` (`Red_1`) | 0–10 | 90–255 | 100–255 |
+
+Les plages viennent de `ColorDetector`. Le script affiche aussi, pour chaque plage, le nombre de pixels et la couleur HSV moyenne, puis écrit sur le résultat le nom de la plage la plus grande. Les deux plages sont analysées séparément : la moyenne de H sur le masque réuni tomberait vers 60 (vert).
 
 Trois fenêtres s'ouvrent : Original, Masque, Resultat. Une touche les ferme. Le script enregistre aussi `imgs/mask.png` et `imgs/result.png`.
 

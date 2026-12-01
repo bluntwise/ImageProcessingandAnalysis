@@ -46,7 +46,7 @@ cv2.imwrite(str(IMG_DIR / "mask.png"), mask)
 cv2.imwrite(str(IMG_DIR / "result.png"), result)
 
 # Détection des formes colorées : un contour par forme, étiqueté par sa couleur moyenne
-shapes = cv2.imread(str(IMG_DIR / "shapes_002.jpg"))
+shapes = cv2.imread(str(IMG_DIR / "gta6.png"))
 if shapes is None:
     raise SystemExit(f"Image introuvable : {IMG_DIR / 'shapes_002.jpg'}")
 shapesHSV = cv2.cvtColor(shapes, cv2.COLOR_BGR2HSV)

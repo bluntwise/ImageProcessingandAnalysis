@@ -9,6 +9,7 @@ Code des CM du cours « Image Processing and Analysis » (ENSSAT, 3e année), en
 | [`cm1/`](cm1/) | Bases d'OpenCV : affichage, niveaux de gris, histogrammes, vidéo, webcam, fusion (blend) d'images |
 | [`cm2/`](cm2/) | Morphological Image Processing : Canny, dilatation, érosion, détection de formes |
 | [`cm3/`](cm3/) | Détection de couleurs en HSV : masques, classe `ColorDetector` |
+| [`detector/`](detector/) | Détection d'objets HOG + SVM : humains (modèle OpenCV), entraînement pour d'autres classes |
 
 Chaque CM est indépendant, avec son propre environnement virtuel et son README.
 
@@ -21,6 +22,8 @@ cd cm3
 python3 -m venv .venv
 .venv/bin/pip install -r ../requirements.txt
 ```
+
+OpenCV est installé en version **contrib** (`opencv-contrib-python`) : depuis OpenCV 5, le HOG et `cv2.ml` n'existent plus dans `opencv-python`. Les deux paquets sont incompatibles : désinstaller `opencv-python` avant.
 
 Sur macOS avec le Python de Homebrew, `pip install` hors d'un venv est refusé (`externally-managed-environment`) : il faut passer par le venv.
 

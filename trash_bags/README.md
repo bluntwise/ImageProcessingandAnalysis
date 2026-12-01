@@ -15,12 +15,12 @@ Contrairement aux humains, aucun modèle de sacs poubelles n'existe tout fait, e
 
 ## Sur la machine GPU
 
-Une fois pour toutes, accepter les conditions de FLUX.1-schnell sur https://huggingface.co/black-forest-labs/FLUX.1-schnell (compte Hugging Face gratuit). Ensuite :
+Tout se fait en SSH, sans interface graphique. Une fois pour toutes, depuis n'importe quel navigateur (Mac, téléphone) : accepter les conditions de FLUX.1-schnell sur https://huggingface.co/black-forest-labs/FLUX.1-schnell et créer un token de lecture sur https://huggingface.co/settings/tokens (compte Hugging Face gratuit). `start.sh` demandera de coller ce token. Ensuite, sur la machine :
 
 ```bash
 git clone -b trash-bags https://github.com/bluntwise/ImageProcessingandAnalysis.git
 cd ImageProcessingandAnalysis
-tmux new -s bags                 # pour que ça continue si la connexion SSH coupe
+tmux new -s bags                 # pour que ça continue si la connexion SSH coupe (sans tmux : screen -S bags)
 bash trash_bags/start.sh
 ```
 

@@ -15,7 +15,12 @@ if [ ! -d .venv ]; then
     .venv/bin/pip install -q --upgrade pip
     .venv/bin/pip install -q torch torchvision --index-url "${TORCH_INDEX:-https://download.pytorch.org/whl/cu128}"
     .venv/bin/pip install -q -r requirements.txt
+    # Serveur sans écran : opencv-python (tiré par ultralytics) exige libGL, souvent absente.
+    # La version headless fournit le même module cv2, sans interface graphique.
+    .venv/bin/pip uninstall -q -y opencv-python
+    .venv/bin/pip install -q opencv-python-headless
 fi
+.venv/bin/python -c "import cv2, ultralytics" || { echo "Import d'OpenCV/Ultralytics impossible, voir l'erreur ci-dessus"; exit 1; }
 source .venv/bin/activate
 python -c "import torch; assert torch.cuda.is_available(), 'torch ne voit pas le GPU'; print('==', torch.cuda.device_count(), 'GPU :', torch.cuda.get_device_name(0))"
 

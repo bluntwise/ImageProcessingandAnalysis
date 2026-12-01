@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Une seule commande sur la machine GPU : installation + pipeline complet.
+#   bash trash_bags/start.sh
+#   NUM_IMAGES=20000 MODEL=yolo26m.pt bash trash_bags/start.sh
+# Le journal complet est écrit dans trash_bags/data/run.log. Relancer reprend où ça s'était arrêté.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+command -v nvidia-smi >/dev/null || { echo "Aucun GPU NVIDIA détecté (nvidia-smi introuvable)"; exit 1; }
+
+# 1. Environnement Python (une seule fois)
+if [ ! -d .venv ]; then
+    echo "== Création de l'environnement Python"
+    python3 -m venv .venv
+    .venv/bin/pip install -q --upgrade pip
+    .venv/bin/pip install -q torch torchvision --index-url "${TORCH_INDEX:-https://download.pytorch.org/whl/cu128}"
+    .venv/bin/pip install -q -r requirements.txt
+fi
+source .venv/bin/activate
+python -c "import torch; assert torch.cuda.is_available(), 'torch ne voit pas le GPU'; print('==', torch.cuda.device_count(), 'GPU :', torch.cuda.get_device_name(0))"
+
+# 2. Hugging Face : FLUX.1-schnell demande d'être connecté et d'avoir accepté ses conditions
+if [ -z "${HF_TOKEN:-}" ] && ! hf auth whoami >/dev/null 2>&1; then
+    echo "== Connexion Hugging Face requise."
+    echo "   Accepter d'abord les conditions sur https://huggingface.co/black-forest-labs/FLUX.1-schnell"
+    hf auth login
+fi
+python - <<'EOF'
+from huggingface_hub import HfApi
+from huggingface_hub.errors import GatedRepoError
+try:
+    HfApi().auth_check("black-forest-labs/FLUX.1-schnell")
+except GatedRepoError:
+    raise SystemExit("Accès refusé à FLUX.1-schnell : accepter les conditions sur "
+                     "https://huggingface.co/black-forest-labs/FLUX.1-schnell puis relancer")
+EOF
+
+# 3. Pipeline complet, journalisé
+mkdir -p data
+bash run_all.sh 2>&1 | tee -a data/run.log

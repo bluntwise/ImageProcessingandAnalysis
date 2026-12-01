@@ -1,0 +1,4 @@
+# Données générées, téléchargées et sorties d'entraînement (plusieurs Go)
+data/
+# Modèles pré-entraînés téléchargés par Ultralytics (yolo26s.pt...) ; weights/ reste versionné
+/*.pt

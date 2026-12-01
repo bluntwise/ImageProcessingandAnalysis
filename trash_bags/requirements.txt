@@ -1,0 +1,14 @@
+# Machine GPU (pipeline complet). Installer d'abord torch pour sa version de CUDA :
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+torch>=2.6
+torchvision
+diffusers>=0.36
+transformers>=5.0
+accelerate
+sentencepiece
+protobuf
+ultralytics>=8.4.200
+pillow
+requests
+tqdm
+numpy

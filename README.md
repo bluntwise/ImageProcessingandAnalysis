@@ -9,6 +9,7 @@ Code des CM du cours « Image Processing and Analysis » (ENSSAT, 3e année), en
 | [`cm1/`](cm1/) | Bases d'OpenCV : affichage, niveaux de gris, histogrammes, vidéo, webcam, fusion (blend) d'images |
 | [`cm2/`](cm2/) | Morphological Image Processing : Canny, dilatation, érosion, détection de formes |
 | [`cm3/`](cm3/) | Détection de couleurs en HSV : masques, classe `ColorDetector` |
+| [`cm5/`](cm5/) | K-means sur des points en 2D, quantification des couleurs et regroupement MNIST |
 | [`detector/`](detector/) | Détection d'objets HOG + SVM : humains (modèle OpenCV), entraînement pour d'autres classes |
 
 Chaque CM est indépendant, avec son propre environnement virtuel et son README.

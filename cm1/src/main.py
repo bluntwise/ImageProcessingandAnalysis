@@ -115,6 +115,56 @@ def blendTwoImagesWithMask(imageFile1, imageFile2):
     
 
 
+def adjust_background_removal(image_path):
+    iproc = ImgProc.ImageProcessing("Original", str(image_path))
+    if iproc.image is None:
+        raise SystemExit(f"Impossible de lire {image_path}")
+
+    parameters = "Parameters"
+    mask_window = "Mask"
+    result_window = "Background Removed"
+    sliders = (
+        ("Hue Min", 0, 179),
+        ("Hue Max", 179, 179),
+        ("Sat Min", 0, 255),
+        ("Sat Max", 30, 255),
+        ("Val Min", 200, 255),
+        ("Val Max", 255, 255),
+    )
+    height, width = iproc.image.shape[:2]
+    scale = min(1, 420 / width, 380 / height)
+    preview_size = (max(1, round(width * scale)), max(1, round(height * scale)))
+
+    try:
+        cv2.namedWindow(parameters, cv2.WINDOW_NORMAL)
+        for name, initial, maximum in sliders:
+            cv2.createTrackbar(name, parameters, initial, maximum, lambda _: None)
+        cv2.resizeWindow(parameters, 420, 240)
+        cv2.moveWindow(parameters, 20, 40)
+
+        cv2.namedWindow(mask_window)
+        cv2.namedWindow(result_window)
+        cv2.moveWindow(mask_window, 20, 320)
+        cv2.moveWindow(result_window, 40 + preview_size[0], 320)
+
+        while True:
+            thresholds = tuple(cv2.getTrackbarPos(name, parameters) for name, _, _ in sliders)
+            result, mask = iproc.remove_bg_by_color(
+                thresholds[::2], thresholds[1::2], clean_mask=True
+            )
+            background_mask = cv2.bitwise_not(mask)
+            cv2.imshow(
+                mask_window,
+                cv2.resize(background_mask, preview_size, interpolation=cv2.INTER_NEAREST),
+            )
+            cv2.imshow(result_window, cv2.resize(result, preview_size, interpolation=cv2.INTER_AREA))
+
+            if (cv2.waitKey(10) & 0xFF) == 27:
+                break
+    finally:
+        cv2.destroyAllWindows()
+
+
 def compareBlends(path1, path2):
     """Fenêtre de comparaison : blend (alpha) | masque HSV | blend_with_mask."""
 
@@ -328,6 +378,11 @@ def medianBlur(path):
 
 
 if __name__ == "__main__":
+
+    if sys.argv[1:2] == ["background"]:
+        image_path = Path(sys.argv[2]) if len(sys.argv) > 2 else IMG_DIR / "bird.png"
+        adjust_background_removal(image_path)
+        sys.exit()
 
     PATH = str(IMG_DIR / "william.jpg")
     # gaussianBlur(PATH)

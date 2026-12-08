@@ -31,6 +31,14 @@ python src/main.py
 
 Les chemins vers `img/` sont calculés à partir de l'emplacement des scripts : ils marchent quel que soit le dossier de lancement.
 
+## `main.py background` — suppression interactive du fond
+
+`python src/main.py background` charge `img/bird.png`. On peut aussi passer le chemin d'une autre image après `background`.
+
+Les six curseurs de la fenêtre **Parameters** définissent les seuils minimum et maximum de teinte, saturation et valeur des pixels à retirer. Les valeurs initiales ciblent le fond blanc de `bird.png`. Une ouverture et une fermeture morphologiques nettoient le masque. Les fenêtres **Mask** et **Background Removed** se mettent à jour côte à côte. Appuyer sur **Échap** pour quitter.
+
+Dans **Mask**, le blanc indique le fond retiré et le noir les pixels conservés.
+
 ## `main.py` : comparaison des blends (mode par défaut)
 
 `python src/main.py` ouvre une fenêtre « Compare blends » avec 3 panneaux côte à côte : `blend` (alpha), le masque HSV, et `blend_with_mask`.

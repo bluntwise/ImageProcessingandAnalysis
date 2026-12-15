@@ -8,7 +8,6 @@ import numpy as np
 
 
 def load_mnist():
-    # Même archive et même dossier de cache que keras.datasets.mnist.
     path = Path.home() / ".keras/datasets/mnist.npz"
     if not path.is_file():
         print("Téléchargement de MNIST…", flush=True)

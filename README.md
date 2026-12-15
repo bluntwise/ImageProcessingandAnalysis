@@ -10,6 +10,7 @@ Code des CM du cours « Image Processing and Analysis » (ENSSAT, 3e année), en
 | [`cm2/`](cm2/) | Morphological Image Processing : Canny, dilatation, érosion, détection de formes |
 | [`cm3/`](cm3/) | Détection de couleurs en HSV : masques, classe `ColorDetector` |
 | [`cm5/`](cm5/) | K-means sur des points en 2D, quantification des couleurs et regroupement MNIST |
+| [`cm7/`](cm7/) | Réseau de neurones (ANN) avec `cv2.ml` : classification des chiffres MNIST |
 | [`detector/`](detector/) | Détection d'objets HOG + SVM : humains (modèle OpenCV), entraînement pour d'autres classes |
 
 Chaque CM est indépendant, avec son propre environnement virtuel et son README.
